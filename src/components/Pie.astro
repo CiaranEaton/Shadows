@@ -1,0 +1,66 @@
+---
+import { SITIO, CONTACTO } from "../config";
+const anio = new Date().getFullYear();
+---
+
+<footer class="border-t border-linea px-[var(--marco)] py-12 pb-10">
+  <div class="mx-auto grid max-w-[1120px] gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="m-0 font-gotica text-3xl font-extrabold leading-tight text-crema">{SITIO.nombre}</p>
+      <p class="mt-2 text-[.92rem] text-humo">Camilo Shadows<br />{SITIO.bajada}</p>
+    </div>
+
+    <div>
+      <h2 class="mb-3.5 font-ui text-[.7rem] font-bold uppercase tracking-[.24em] text-oro">Estudio</h2>
+      <ul class="m-0 grid list-none gap-1.5 p-0 text-[.92rem] text-humo">
+        <li>{SITIO.ciudad}, Colombia</li>
+        <li class:list={[!SITIO.direccion && "border-b-2 border-dashed border-oro pb-px"]}>
+          {SITIO.direccion || "dirección por confirmar"}
+        </li>
+        <li>Atención con cita previa</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="mb-3.5 font-ui text-[.7rem] font-bold uppercase tracking-[.24em] text-oro">Horario</h2>
+      <ul class="m-0 grid list-none gap-1.5 p-0 text-[.92rem] text-humo">
+        <li>Martes a viernes · 11:00 – 20:00</li>
+        <li>Sábado · 10:00 – 18:00</li>
+        <li>Domingo y lunes · cerrado</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="mb-3.5 font-ui text-[.7rem] font-bold uppercase tracking-[.24em] text-oro">Contacto</h2>
+      <ul class="m-0 grid list-none gap-1.5 p-0 text-[.92rem] text-humo">
+        <li>
+          <a href={`https://wa.me/${CONTACTO.whatsapp}`} target="_blank" rel="noopener" class="transition-colors hover:text-crema">
+            WhatsApp 315 769 8600
+          </a>
+        </li>
+        <li>
+          <a href={CONTACTO.instagram} target="_blank" rel="noopener" class="transition-colors hover:text-crema">
+            Instagram · @camilo_shadows
+          </a>
+        </li>
+        <li>
+          <a href={CONTACTO.facebook} target="_blank" rel="noopener" class="transition-colors hover:text-crema">
+            Facebook
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${CONTACTO.correo}`} class="break-all transition-colors hover:text-crema">
+            {CONTACTO.correo}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div
+    class="mx-auto mt-8 flex max-w-[1120px] flex-wrap justify-between gap-3 border-t border-linea pt-6 font-ui text-[.68rem] uppercase tracking-[.18em] text-white/50"
+  >
+    <span>© {anio} {SITIO.nombre} · Todos los derechos reservados</span>
+    <span>Bioseguridad · Concepto sanitario vigente</span>
+  </div>
+</footer>

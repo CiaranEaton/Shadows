@@ -1,0 +1,114 @@
+---
+import { CURSO, SITIO, wa, MENSAJES } from "../config";
+
+/* Los campos vacíos se muestran marcados como pendientes en vez de
+   inventar un dato. Al llenarlos en config.ts, la marca desaparece. */
+const pendiente = "por confirmar";
+const ficha = [
+  { rotulo: "Modalidad", valor: CURSO.modalidad },
+  { rotulo: "Para quién", valor: CURSO.publico },
+  { rotulo: "Duración", valor: CURSO.duracion },
+  { rotulo: "Formato", valor: CURSO.formato },
+  { rotulo: "Cupos", valor: CURSO.cupos },
+  { rotulo: "Inversión", valor: CURSO.precio },
+];
+---
+
+<section
+  id="cursos"
+  class="relative isolate grid items-center gap-8 overflow-hidden border-t border-linea px-[var(--marco)] py-14 lg:grid-cols-2 lg:gap-14 lg:py-24"
+>
+  <div class="roseta-fondo" aria-hidden="true"></div>
+
+  <!-- La ficha reemplazó los afiches del seminario: vende mejor y no
+       arrastra marcas de terceros dentro de la imagen. -->
+  <div class="rev relative overflow-hidden border border-linea bg-tinta p-6 lg:p-8">
+    <span
+      class="absolute inset-y-0 left-0 w-[3px]"
+      style="background:linear-gradient(180deg,var(--color-oro),var(--color-rojo))"
+      aria-hidden="true"></span>
+
+    <p class="mb-5 font-ui text-[.7rem] font-bold uppercase tracking-[.24em] text-oro">La ficha</p>
+
+    <dl class="grid gap-px bg-linea sm:grid-cols-2">
+      {
+        ficha.map((f) => (
+          <div class="bg-tinta px-4 py-3.5">
+            <dt class="mb-1.5 font-ui text-[.62rem] font-semibold uppercase tracking-[.18em] text-humo">
+              {f.rotulo}
+            </dt>
+            <dd
+              class:list={[
+                "text-[.95rem] font-semibold text-crema",
+                !f.valor && "border-b-2 border-dashed border-oro pb-px",
+              ]}
+            >
+              {f.valor || pendiente}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <p class="mt-5 text-[.88rem] text-humo">
+      Se entrega certificado y el material queda disponible para repasar.
+    </p>
+  </div>
+
+  <div>
+    <p class="rev font-ui text-[.78rem] font-semibold uppercase tracking-[.34em] text-oro">
+      Formación para tatuadores
+    </p>
+    <h2
+      class="rev mt-2 font-titulo text-[clamp(1.85rem,4.4vw,3.3rem)] font-black uppercase leading-none tracking-wide text-crema"
+      style="--d:.06s">
+      Cursos
+    </h2>
+    <p class="rev mt-2 font-titulo text-[clamp(1.05rem,2.2vw,1.5rem)] uppercase tracking-[.1em] text-oro" style="--d:.09s">
+      {CURSO.titulo}
+    </p>
+
+    <p class="rev mt-4 text-humo" style="--d:.12s">
+      Más que un seminario: técnicas pictóricas aplicadas al tatuaje, para artistas que quieren
+      dejar de copiar referencias y empezar a resolver como pintores.
+    </p>
+
+    <ul class="rev mt-6 list-none border-t border-linea p-0" style="--d:.18s">
+      {
+        CURSO.temario.map((t) => (
+          <li class="flex gap-3.5 border-b border-linea py-3.5 text-[.95rem]">
+            <span class="sello mt-1.5 h-[13px] w-[15px] shrink-0 bg-oro" aria-hidden="true" />
+            <span>{t}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="rev mt-6 flex flex-wrap gap-8" style="--d:.24s">
+      <div>
+        <p class="font-ui text-[.7rem] uppercase tracking-[.26em] text-humo">Fecha</p>
+        <p class="mt-1">
+          <strong class:list={[!CURSO.fecha && "border-b-2 border-dashed border-oro pb-px"]}>
+            {CURSO.fecha || "día y mes"}
+          </strong> · cupos limitados
+        </p>
+      </div>
+      <div>
+        <p class="font-ui text-[.7rem] uppercase tracking-[.26em] text-humo">Lugar</p>
+        <p class="mt-1">
+          {SITIO.ciudad} ·
+          <span class:list={[!SITIO.direccion && "border-b-2 border-dashed border-oro pb-px"]}>
+            {SITIO.direccion || "dirección por confirmar"}
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <div class="rev mt-7 flex flex-wrap gap-3" style="--d:.3s">
+      <a href={wa(MENSAJES.curso)} target="_blank" rel="noopener" class="btn">
+        Comprar el curso <span class="flecha" aria-hidden="true">→</span>
+      </a>
+      <a href="/acceder" class="btn btn-hueco">Ya lo compré, entrar</a>
+    </div>
+  </div>
+</section>

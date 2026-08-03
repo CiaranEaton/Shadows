@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Fondo from "../components/Fondo.astro";
+import Barra from "../components/Barra.astro";
+import Hero from "../components/Hero.astro";
+import Obras from "../components/Obras.astro";
+import Reel from "../components/Reel.astro";
+import Tecnica from "../components/Tecnica.astro";
+import Cursos from "../components/Cursos.astro";
+import Marca from "../components/Marca.astro";
+import Reservar from "../components/Reservar.astro";
+import Pie from "../components/Pie.astro";
+---
+
+<Layout>
+  <Fondo />
+  <div class="relative z-1">
+    <Barra />
+    <main>
+      <Hero />
+      <Obras />
+      <Reel />
+      <Tecnica />
+      <Cursos />
+      <Marca />
+      <Reservar />
+    </main>
+    <Pie />
+  </div>
+</Layout>

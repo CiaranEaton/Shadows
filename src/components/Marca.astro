@@ -1,0 +1,52 @@
+---
+const tintas = [
+  { nombre: "Rojo", hex: "#fe1c06" },
+  { nombre: "Naranja", hex: "#fe4100" },
+  { nombre: "Oro", hex: "#ffc500" },
+  { nombre: "Eléctrico", hex: "#05e7ff" },
+  { nombre: "Void", hex: "#020202" },
+];
+---
+
+<section
+  id="marca"
+  class="grid items-center gap-8 border-t border-linea px-[var(--marco)] py-14 lg:grid-cols-[1.1fr_.9fr] lg:gap-14 lg:py-24"
+>
+  <div class="rev">
+    <p class="font-ui text-[.78rem] font-semibold uppercase tracking-[.34em] text-oro">Identidad</p>
+    <h2
+      class="mt-2 font-titulo text-[clamp(1.85rem,4.4vw,3.3rem)] font-black uppercase leading-none tracking-wide text-crema">
+      El sello
+    </h2>
+    <p class="mt-4 text-humo">
+      El glifo funciona en sólido y en contorno, sobre negro o sobre blanco, y siempre en una de las
+      tintas de la casa. Es la única marca que se estampa en la piel del estudio.
+    </p>
+
+    <div class="mt-7 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+      {
+        tintas.map((t) => (
+          <div class="border border-linea bg-void p-2.5">
+            <div
+              class="mb-2 h-11"
+              style={`background:${t.hex};${t.hex === "#020202" ? "border:1px solid var(--color-linea)" : ""}`}
+            />
+            <b class="block font-ui text-[.7rem] font-bold uppercase tracking-[.15em] text-crema">{t.nombre}</b>
+            <code class="font-ui text-[.68rem] uppercase tracking-[.11em] text-humo">{t.hex}</code>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <figure class="rev m-0 overflow-hidden border border-linea bg-tinta p-1.5" style="--d:.12s">
+    <img
+      src="/media/hoja-marca-2.webp"
+      alt="Lámina de marca: el glifo en rojo, naranja, oro, cyan, blanco y negro, en sólido y en contorno, con los códigos de color"
+      width="999"
+      height="1000"
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
+</section>

@@ -1,0 +1,66 @@
+---
+import { SITIO, wa, MENSAJES } from "../config";
+---
+
+<header
+  class="grid items-center gap-8 px-[var(--marco)] pt-10 pb-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:pt-20 lg:pb-20"
+>
+  <div>
+    <p class="rev font-ui text-[.78rem] font-semibold uppercase tracking-[.34em] text-cyan">
+      Estudio de tatuaje · {SITIO.ciudad}
+    </p>
+
+    <h1 class="rev mt-4 leading-[.86]" style="--d:.1s">
+      <span
+        class="block font-gotica text-[clamp(4rem,13vw,10rem)] font-extrabold text-crema"
+        style="text-shadow:0 0 42px rgba(5,231,255,.42)">{SITIO.nombre}</span>
+      <span
+        class="mt-1 block font-titulo text-[clamp(.95rem,2.4vw,1.65rem)] uppercase tracking-[.28em] text-cyan"
+        >{SITIO.bajada}</span>
+    </h1>
+
+    <div
+      class="rev my-6 h-0.5 w-[min(300px,60%)]"
+      style="--d:.2s;background:linear-gradient(90deg,var(--color-rojo),var(--color-oro),var(--color-cyan),transparent)">
+    </div>
+
+    <p class="rev font-titulo text-[clamp(1rem,2vw,1.24rem)] tracking-wide text-crema" style="--d:.26s">
+      Del óleo al tatuaje. Del lienzo a la piel.
+    </p>
+
+    <p class="rev mt-4 max-w-[42ch] text-humo" style="--d:.34s">
+      Realismo, color y oriental tatuados con criterio de pintor: calibración propia, la materia
+      entendida como pincelada y control del nivel de inyección en cada capa.
+    </p>
+
+    <div class="rev mt-8 flex flex-wrap gap-3" style="--d:.42s">
+      <a href={wa(MENSAJES.reservar)} target="_blank" rel="noopener" class="btn">
+        Reservar sesión <span class="flecha" aria-hidden="true">→</span>
+      </a>
+      <a href="#obras" class="btn btn-hueco">Ver obras</a>
+    </div>
+  </div>
+
+  <!-- El reel corre recortado dentro del glifo. Es la pieza que más gustó. -->
+  <div class="rev relative grid min-h-[min(78vw,520px)] place-items-center" style="--d:.2s">
+    <div class="aura"></div>
+    <div class="glifo-calco"></div>
+    <div class="glifo-video">
+      <video
+        src="/media/reel.mp4"
+        poster="/media/reel-poster.webp"
+        muted
+        loop
+        autoplay
+        playsinline
+        preload="metadata"
+        aria-label="Reel de una sesión de tatuaje"></video>
+    </div>
+  </div>
+</header>
+
+<script>
+  /* Si el navegador bloquea el autoplay, queda el poster. No pasa nada. */
+  const v = document.querySelector<HTMLVideoElement>(".glifo-video video");
+  v?.play().catch(() => {});
+</script>

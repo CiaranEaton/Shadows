@@ -1,0 +1,56 @@
+---
+const tecnicas = [
+  {
+    color: "var(--color-cyan)",
+    titulo: "Calibración propia",
+    texto: "Cada mano necesita su punto. La máquina se ajusta al artista y a la zona, no al revés.",
+  },
+  {
+    color: "var(--color-rojo)",
+    titulo: "La materia como pincelada",
+    texto: "La tinta se lee igual que el óleo: densidad, carga y transparencia. De ahí sale el volumen.",
+  },
+  {
+    color: "var(--color-oro)",
+    titulo: "Niveles de inyección",
+    texto:
+      "Del depósito más superficial al tope máximo. Controlar la profundidad es lo que hace que la pieza aguante.",
+  },
+  {
+    color: "var(--color-cyan)",
+    titulo: "Bobina vs stroke",
+    texto: "La relación entre golpe y recorrido define el trazo. Se elige antes de empezar, no sobre la marcha.",
+  },
+];
+---
+
+<section id="tecnica" class="border-t border-linea px-[var(--marco)] py-14 lg:py-24">
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-6 lg:mb-12">
+    <div class="rev">
+      <p class="font-ui text-[.78rem] font-semibold uppercase tracking-[.34em] text-oro">Cómo se trabaja acá</p>
+      <h2
+        class="mt-2 font-titulo text-[clamp(1.85rem,4.4vw,3.3rem)] font-black uppercase leading-none tracking-wide text-crema">
+        Técnica
+      </h2>
+    </div>
+    <p class="rev max-w-[40ch] text-[.96rem] text-humo" style="--d:.1s">
+      Lo mismo que se enseña en el curso es lo que entra en tu piel. Nada de recetas prestadas.
+    </p>
+  </div>
+
+  <div class="grid gap-px bg-linea sm:grid-cols-2 lg:grid-cols-4">
+    {
+      tecnicas.map((t, i) => (
+        <article class="rev bg-void p-6 transition-colors hover:bg-tinta lg:p-7" style={`--d:${i * 0.07}s`}>
+          <span
+            class="sello mb-4 block h-[22px] w-[26px]"
+            style={`background:${t.color}`}
+            aria-hidden="true"
+          />
+          <h3 class="mb-2 font-ui text-base font-bold uppercase tracking-[.11em] text-crema">{t.titulo}</h3>
+          <p class="text-[.93rem] text-humo">{t.texto}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

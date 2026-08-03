@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+import { SITIO } from "../config";
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+const {
+  titulo = `${SITIO.nombre} — ${SITIO.bajada} · ${SITIO.ciudad}`,
+  descripcion = "Estudio de tatuaje y formación para tatuadores en Bogotá. Realismo, color y oriental con criterio de pintor.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/media/glifo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800;900&family=Grenze+Gotisch:wght@400;600;800&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      /* Revelado al hacer scroll. Un solo observador para toda la página. */
+      const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const objetivos = document.querySelectorAll<HTMLElement>(".rev");
+
+      if (reducir) {
+        objetivos.forEach((el) => el.classList.add("dentro"));
+      } else {
+        const ojo = new IntersectionObserver(
+          (entradas) => {
+            entradas.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("dentro");
+                ojo.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
+        );
+        objetivos.forEach((el) => ojo.observe(el));
+      }
+    </script>
+  </body>
+</html>

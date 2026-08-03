@@ -1,0 +1,56 @@
+---
+import { SITIO, CONTACTO } from "../config";
+
+const rutas = [
+  { href: "#obras", texto: "Obras" },
+  { href: "#reel", texto: "Reel" },
+  { href: "#tecnica", texto: "Técnica" },
+  { href: "#cursos", texto: "Cursos" },
+];
+---
+
+<nav
+  class="sticky top-0 z-60 flex items-center justify-between gap-4 border-b border-linea bg-void/75 px-[var(--marco)] py-3 backdrop-blur-lg"
+>
+  <a href="#" class="flex min-w-0 items-center gap-3" aria-label={`${SITIO.nombre}, inicio`}>
+    <span
+      class="sello block h-[29px] w-[34px] shrink-0 bg-cyan"
+      style="filter:drop-shadow(0 0 9px rgba(5,231,255,.75))"
+      aria-hidden="true"></span>
+    <span class="flex flex-col leading-none">
+      <b class="font-gotica text-[1.4rem] font-extrabold tracking-wide text-crema">{SITIO.nombre}</b>
+      <span class="mt-0.5 font-ui text-[.6rem] uppercase tracking-[.3em] text-humo">
+        {SITIO.bajada} · {SITIO.ciudad}
+      </span>
+    </span>
+  </a>
+
+  <div class="flex items-center gap-4 sm:gap-7">
+    {
+      rutas.map((r) => (
+        <a
+          href={r.href}
+          class="hidden font-ui text-[.83rem] font-semibold uppercase tracking-[.18em] text-humo transition-colors hover:text-crema lg:inline"
+        >
+          {r.texto}
+        </a>
+      ))
+    }
+
+    <!-- Acceso para quien ya compró un curso. Discreto a propósito:
+         no compite con Reservar, que es la acción principal. -->
+    <a
+      href="/acceder"
+      class="border border-white/20 px-4 py-2 font-ui text-[.72rem] font-semibold uppercase tracking-[.14em] text-crema transition-colors hover:border-cyan hover:bg-cyan/10"
+    >
+      Acceder
+    </a>
+
+    <a
+      href="#reservar"
+      class="bg-cyan px-4 py-2.5 font-ui text-[.83rem] font-bold uppercase tracking-[.18em] text-void transition-shadow hover:shadow-[0_0_26px_rgba(5,231,255,.6)]"
+    >
+      Reservar
+    </a>
+  </div>
+</nav>

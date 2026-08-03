@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   TOKENS — paleta oficial tomada de la lámina de marca.
+   En Tailwind 4 la configuración vive acá, no en tailwind.config.
+   Genera utilidades: bg-void, text-oro, font-gotica, border-linea…
+   ═══════════════════════════════════════════════════════════════ */
+@theme {
+  --color-void: #020202;
+  --color-tinta: #14110f;
+  --color-tinta-alta: #1c1815;
+  --color-crema: #ffffff;
+  --color-humo: #8d979c;
+  --color-rojo: #fe1c06;
+  --color-naranja: #fe4100;
+  --color-oro: #ffc500;
+  --color-cyan: #05e7ff;
+  --color-linea: rgba(255,255,255,.11);
+
+  --font-gotica: "Grenze Gotisch", serif;
+  --font-titulo: Cinzel, Georgia, serif;
+  --font-ui: "Barlow Condensed", system-ui, sans-serif;
+  --font-cuerpo: Barlow, system-ui, sans-serif;
+}
+
+/* El glifo se usa 14 veces. Definido UNA vez acá; los componentes
+   solo lo referencian. Proporción 1.1592: si cambia la proporción
+   de una caja enmascarada, el recorte se deforma. */
+:root{
+  --glifo:url("/media/glifo.svg");
+  --marco:clamp(1.15rem,4vw,4.5rem);
+}
+
+@layer base{
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--color-void);color:#dfe5e8;
+    font-family:var(--font-cuerpo);font-size:16.5px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  img,video,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--color-cyan);outline-offset:3px}
+  ::selection{background:var(--color-cyan);color:var(--color-void)}
+}
+
+@layer components{
+  /* recorta cualquier elemento con la forma del glifo */
+  .sello{-webkit-mask:var(--glifo) center/contain no-repeat;mask:var(--glifo) center/contain no-repeat}
+
+  /* ── CAPAS DE FONDO ── */
+  .capa-cromo{
+    position:absolute;inset:-20%;
+    background:url("/media/cromo.webp") center/cover no-repeat;
+    filter:blur(60px) saturate(1.5) brightness(.62);
+    opacity:.36;mix-blend-mode:screen;
+    animation:derretir 44s ease-in-out infinite alternate;
+  }
+  @keyframes derretir{
+    0%{transform:scale(1.05) rotate(0deg) translate(0,0)}
+    100%{transform:scale(1.3) rotate(9deg) translate(-4%,3%)}
+  }
+  .capa-bruma::before,.capa-bruma::after{content:"";position:absolute;border-radius:50%;filter:blur(120px)}
+  .capa-bruma::before{width:62vw;height:62vw;top:-24vw;right:-16vw;background:rgba(5,231,255,.15)}
+  .capa-bruma::after{width:56vw;height:56vw;bottom:-22vw;left:-14vw;background:rgba(254,65,0,.13)}
+  .capa-malla{
+    position:absolute;inset:0;opacity:.05;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px 68px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 68px);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 78%);
+    mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 78%);
+  }
+  .capa-rayas{
+    position:absolute;inset:0;opacity:.055;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.7) 0 1px,transparent 1px 4px);
+  }
+  .sello-fondo{position:absolute;-webkit-mask:var(--glifo) center/contain no-repeat;mask:var(--glifo) center/contain no-repeat}
+  .sello-fondo.a{width:76vw;height:66vw;top:-14vh;left:-25vw;background:var(--color-cyan);opacity:.05;animation:girar 150s linear infinite}
+  .sello-fondo.b{width:60vw;height:52vw;bottom:-16vh;right:-19vw;background:var(--color-naranja);opacity:.055;animation:girar 190s linear infinite reverse}
+  @keyframes girar{to{transform:rotate(360deg)}}
+  .brasa{position:absolute;width:3px;height:3px;border-radius:50%;opacity:0;animation:flotar linear infinite}
+  @keyframes flotar{
+    0%{opacity:0;transform:translateY(0) translateX(0) scale(.6)}
+    12%{opacity:.85}
+    88%{opacity:.5}
+    100%{opacity:0;transform:translateY(-88vh) translateX(6vw) scale(1.25)}
+  }
+
+  /* ── HERO: el reel corre dentro del glifo ── */
+  .glifo-video{
+    position:relative;width:100%;max-width:520px;aspect-ratio:1398/1206;
+    -webkit-mask:var(--glifo) center/contain no-repeat;mask:var(--glifo) center/contain no-repeat;
+  }
+  .glifo-video video{width:100%;height:100%;object-fit:cover;filter:saturate(1.35) contrast(1.12)}
+  .glifo-video::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(150deg,rgba(5,231,255,.34),transparent 42%,rgba(254,28,6,.3));
+    mix-blend-mode:overlay;
+  }
+  .glifo-calco{
+    position:absolute;width:100%;max-width:520px;aspect-ratio:1398/1206;
+    background:var(--color-naranja);opacity:.34;filter:blur(3px);transform:translate(11px,11px);
+    -webkit-mask:var(--glifo) center/contain no-repeat;mask:var(--glifo) center/contain no-repeat;
+  }
+  .aura{
+    position:absolute;width:82%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(5,231,255,.42),transparent 66%);
+    filter:blur(46px);animation:latir 6.5s ease-in-out infinite;
+  }
+  @keyframes latir{50%{transform:scale(1.14);opacity:.72}}
+
+  /* ── CURSOS: la roseta de fondo ── */
+  .roseta-fondo{
+    position:absolute;z-index:-1;pointer-events:none;
+    top:50%;left:50%;transform:translate(-50%,-50%);
+    width:min(100vw,1100px);aspect-ratio:1;
+    background:url("/media/roseta.webp") center/contain no-repeat;
+    opacity:.2;mix-blend-mode:screen;
+    -webkit-mask-image:radial-gradient(circle,#000 34%,transparent 72%);
+    mask-image:radial-gradient(circle,#000 34%,transparent 72%);
+    animation:girar 240s linear infinite;
+  }
+
+  /* ── BOTONES ── */
+  .btn{
+    display:inline-flex;align-items:center;gap:.7rem;
+    font-family:var(--font-ui);font-size:.9rem;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;padding:1rem 2rem;border:0;
+    background:var(--color-cyan);color:var(--color-void);text-decoration:none;
+    transition:box-shadow .25s,transform .15s;
+  }
+  .btn:hover{box-shadow:0 0 34px rgba(5,231,255,.55);transform:translateY(-2px)}
+  /* el oro es muy claro: texto oscuro obligatorio. Blanco daría 1.59:1 */
+  .btn-fuego{background:linear-gradient(100deg,var(--color-rojo),var(--color-oro));color:var(--color-void)}
+  .btn-fuego:hover{box-shadow:0 0 34px rgba(255,197,0,.5)}
+  .btn-hueco{background:transparent;border:1px solid var(--color-linea);color:var(--color-humo)}
+  .btn-hueco:hover{border-color:var(--color-cyan);color:var(--color-crema);box-shadow:none}
+  .flecha{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+  .btn:hover .flecha{transform:translateX(4px)}
+
+  /* ── REVELADO AL SCROLL ── */
+  .rev{opacity:0;transform:translateY(22px)}
+  @media(prefers-reduced-motion:no-preference){
+    .rev{transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+    .rev.dentro{opacity:1;transform:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .rev{opacity:1;transform:none}
+    .capa-cromo,.sello-fondo,.brasa,.aura,.roseta-fondo{animation:none}
+  }
+}
